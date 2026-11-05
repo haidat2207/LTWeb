@@ -7,7 +7,7 @@ FROM maven:3.9.6-eclipse-temurin-21 AS builder
 WORKDIR /app
 
 # Copy toàn bộ dự án vào container
-COPY . .
+COPY Buoi2 .
 
 # Chuyển vào thư mục bài tập Buoi2 và đóng gói file WAR
 WORKDIR /app/Buoi2
