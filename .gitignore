@@ -1,5 +1,6 @@
-/target/
-/.idea/
-/*.iml
-/.smarttomcat/
-*.class
+# Bỏ qua thư mục build và cấu hình của IntelliJ/SmartTomcat
+**/target/
+**/.idea/
+**/*.iml
+**/.smarttomcat/
+**/*.class
