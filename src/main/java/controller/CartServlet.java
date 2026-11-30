@@ -1,7 +1,7 @@
 package controller;
 
-import business.Cart;
-import business.Product;
+import business.cart.Cart;
+import business.cart.Product;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -28,7 +28,7 @@ public class CartServlet extends HttpServlet {
 
         String action = request.getParameter("action");
         String productID = request.getParameter("productID");
-        String url = "/cart.jsp";
+        String url = "/ch09/cart.jsp";
 
         if (action == null || action.equals("add")) {
             String name = request.getParameter("productName");
@@ -54,7 +54,7 @@ public class CartServlet extends HttpServlet {
         } else if (action.equals("shop")) {
             url = "/index.jsp";
         } else if (action.equals("checkout")) {
-            url = "/checkout.jsp";
+            url = "/ch09/checkout.jsp";
         } else if (action.equals("finish")) {
             session.invalidate();
             response.sendRedirect(request.getContextPath() + "/index.jsp");
@@ -72,6 +72,6 @@ public class CartServlet extends HttpServlet {
         if (session.getAttribute("cart") == null) {
             session.setAttribute("cart", new Cart());
         }
-        getServletContext().getRequestDispatcher("/cart.jsp").forward(request, response);
+        getServletContext().getRequestDispatcher("/ch09/cart.jsp").forward(request, response);
     }
 }

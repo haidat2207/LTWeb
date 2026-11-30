@@ -4,18 +4,22 @@
 <html>
 <c:import url="/includes/header.jsp" />
 <body>
-<h1>CD list</h1>
+<h1>Shopping</h1>
+
+<h2>List of albums</h2>
 
 <table border="1">
     <tr>
-        <th>Description</th>
+        <th>Album</th>
         <th>Price</th>
-        <th></th>
+        <th>Download</th>
+        <th>Cart</th>
     </tr>
 
     <tr>
         <td>86 (the band) - True Life Songs and Pictures</td>
         <td>$14.95</td>
+        <td><a href="download?action=checkUser&productCode=8601">Download</a></td>
         <td>
             <form action="cart" method="post">
                 <input type="hidden" name="productID" value="pid01">
@@ -29,6 +33,7 @@
     <tr>
         <td>Paddlefoot - The first CD</td>
         <td>$12.95</td>
+        <td><a href="download?action=checkUser&productCode=pf01">Download</a></td>
         <td>
             <form action="cart" method="post">
                 <input type="hidden" name="productID" value="pid02">
@@ -41,7 +46,8 @@
 
     <tr>
         <td>Paddlefoot - The second CD</td>
-        <td class>$14.95</td>
+        <td>$14.95</td>
+        <td><a href="download?action=checkUser&productCode=pf02">Download</a></td>
         <td>
             <form action="cart" method="post">
                 <input type="hidden" name="productID" value="pid03">
@@ -54,7 +60,8 @@
 
     <tr>
         <td>Joe Rut - Genuine Wood Grained Finish</td>
-        <td class="right">$14.95</td>
+        <td>$14.95</td>
+        <td><a href="download?action=checkUser&productCode=jr01">Download</a></td>
         <td>
             <form action="cart" method="post">
                 <input type="hidden" name="productID" value="pid04">
@@ -65,6 +72,17 @@
         </td>
     </tr>
 </table>
+
+<p><a href="cart">View Cart</a></p>
+
+<p>
+    <a href="download?action=viewCookies">View all cookies</a> |
+    <a href="download?action=deleteCookies">Delete cookies</a>
+</p>
+
+<p>
+    <a href="ch08/emailRegister.jsp">Email Register</a>
+</p>
 
 <c:import url="/includes/footer.jsp" />
 </body>

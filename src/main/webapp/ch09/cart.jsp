@@ -7,7 +7,7 @@
 <h1>Your cart</h1>
 
 <c:choose>
-    <c:when test="${empty cart}">
+    <c:when test="${empty cart.items}">
         <p>Your cart is empty.</p>
     </c:when>
     <c:otherwise>

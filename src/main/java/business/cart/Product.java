@@ -1,8 +1,6 @@
-package business;
+package business.cart;
 
 import java.io.Serializable;
-import java.text.NumberFormat;
-import java.util.Locale;
 
 public class Product implements Serializable {
     private String id;
