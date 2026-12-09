@@ -22,3 +22,19 @@ br {
 }
 #submit {
     margin-left: 0.5em; }
+table {
+    border: 1px solid black;
+    border-collapse: collapse;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+}
+
+th, td {
+    border: 1px solid black;
+    text-align: left;
+    padding: 0.5em 1em;
+}
+
+th {
+    background-color: #f2f2f2;
+}
