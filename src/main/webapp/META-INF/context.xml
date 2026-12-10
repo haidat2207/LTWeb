@@ -4,9 +4,9 @@
     <Resource name="jdbc/SQLGate" auth="Container"
               type="javax.sql.DataSource"
               driverClassName="org.postgresql.Driver"
-              url="jdbc:postgresql://${DB_HOST}/${DB_NAME}?sslmode=require"
-              username="${DB_USER}"
-              password="${DB_PASSWORD}"
+              url="jdbc:postgresql://ep-wandering-dew-bi97h6qr-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
+              username="neondb_owner"
+              password="npg_8l7MHgjqJISp"
               maxTotal="20" maxIdle="5" maxWaitMillis="10000"
               testOnBorrow="true" validationQuery="SELECT 1" />
 

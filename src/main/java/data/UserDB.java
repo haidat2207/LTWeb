@@ -14,7 +14,7 @@ public class UserDB {
         PreparedStatement ps = null;
 
         String query
-                = "INSERT INTO users (Email, FirstName, LastName) "
+                = "INSERT INTO users (email, first_Name, last_Name) "
                 + "VALUES (?, ?, ?)";
         try {
             ps = connection.prepareStatement(query);
@@ -36,9 +36,9 @@ public class UserDB {
         PreparedStatement ps = null;
 
         String query = "UPDATE users SET "
-                + "FirstName = ?, "
-                + "LastName = ? "
-                + "WHERE Email = ?";
+                + "first_Name = ?, "
+                + "last_Name = ? "
+                + "WHERE email = ?";
         try {
             ps = connection.prepareStatement(query);
             ps.setString(1, user.getFirstName());
@@ -60,7 +60,7 @@ public class UserDB {
         PreparedStatement ps = null;
 
         String query = "DELETE FROM users "
-                + "WHERE Email = ?";
+                + "WHERE email = ?";
         try {
             ps = connection.prepareStatement(query);
             ps.setString(1, user.getEmail());
@@ -80,8 +80,8 @@ public class UserDB {
         PreparedStatement ps = null;
         ResultSet rs = null;
 
-        String query = "SELECT Email FROM users "
-                + "WHERE Email = ?";
+        String query = "SELECT email FROM users "
+                + "WHERE email = ?";
         try {
             ps = connection.prepareStatement(query);
             ps.setString(1, email);
@@ -103,7 +103,7 @@ public class UserDB {
         ResultSet rs = null;
 
         String query = "SELECT * FROM users "
-                + "WHERE Email = ?";
+                + "WHERE email = ?";
         try {
             ps = connection.prepareStatement(query);
             ps.setString(1, email);
