@@ -1,44 +1,48 @@
 package dao;
 
-import util.DBUtil;
-import util.SQLUtil;
-
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import util.SQLUtil;
+import util.ConnectionPool;
 
 public class SqlGatewayDAO {
 
     public static String executeSql(String sqlStatement) {
-        if (sqlStatement == null || sqlStatement.trim().length() < 6) {
-            return "<p>Please enter a valid SQL statement.</p>";
+        ConnectionPool pool = ConnectionPool.getInstance();
+        Connection connection = pool.getConnection();
+
+        if (connection == null) {
+            return "<p>Error: Unable to connect to the database.</p>";
         }
 
-        String trimmedSql = sqlStatement.trim();
-        String sqlType = trimmedSql.substring(0, 6);
-
-        try (Connection connection = DBUtil.getConnection();
-             Statement statement = connection.createStatement()) {
-
-            if (sqlType.equalsIgnoreCase("select")) {
-                try (ResultSet resultSet = statement.executeQuery(trimmedSql)) {
-                    return SQLUtil.getHtmlTable(resultSet);
-                }
-            } else {
-                int rowsAffected = statement.executeUpdate(trimmedSql);
-                if (rowsAffected == 0) {
-                    return "<p>The statement executed successfully.</p>";
+        String sqlResult = "";
+        try (Statement statement = connection.createStatement()) {
+            sqlStatement = sqlStatement.trim();
+            if (sqlStatement.length() >= 6) {
+                String sqlType = sqlStatement.substring(0, 6);
+                if (sqlType.equalsIgnoreCase("select")) {
+                    try (ResultSet resultSet = statement.executeQuery(sqlStatement)) {
+                        sqlResult = SQLUtil.getHtmlTable(resultSet);
+                    }
                 } else {
-                    return "<p>The statement executed successfully.<br>"
-                            + rowsAffected + " row(s) affected.</p>";
+                    int i = statement.executeUpdate(sqlStatement);
+                    if (i == 0) {
+                        sqlResult = "<p>The statement executed successfully.</p>";
+                    } else {
+                        sqlResult = "<p>The statement executed successfully.<br>"
+                                + i + " row(s) affected.</p>";
+                    }
                 }
             }
-
-        } catch (ClassNotFoundException e) {
-            return "<p>Error loading the database driver:<br>" + e.getMessage() + "</p>";
         } catch (SQLException e) {
-            return "<p>Error executing the SQL statement:<br>" + e.getMessage() + "</p>";
+            sqlResult = "<p>Error executing the SQL statement: <br>"
+                    + e.getMessage() + "</p>";
+        } finally {
+            pool.freeConnection(connection);
         }
+
+        return sqlResult;
     }
 }

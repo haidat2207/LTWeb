@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/ch12email">
+
+    <Resource name="jdbc/SQLGate" auth="Container"
+              driverClassName="org.postgresql.Driver"
+              url="jdbc:postgresql://localhost:5432/SQLGate"
+              username="postgres" password="22072006"
+              maxActive="100" maxIdle="30" maxWait="10000"
+              logAbandoned="true" removeAbandoned="true"
+              removeAbandonedTimeout="60" type="javax.sql.DataSource" />
+
+</Context>

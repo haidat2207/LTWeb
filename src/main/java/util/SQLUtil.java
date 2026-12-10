@@ -1,25 +1,35 @@
 package util;
 
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.sql.SQLException;
+import java.sql.*;
 
-public class SQLUtil {
-    public static String getHtmlTable(ResultSet results) throws SQLException {
+public class SQLUtil
+{
+    public static String getHtmlTable(ResultSet results)
+            throws SQLException
+    {
         StringBuilder htmlTable = new StringBuilder();
         ResultSetMetaData metaData = results.getMetaData();
         int columnCount = metaData.getColumnCount();
 
-        htmlTable.append("<table><tr>");
+        htmlTable.append("<table>");
+
+        // add header row
+        htmlTable.append("<tr>");
         for (int i = 1; i <= columnCount; i++) {
-            htmlTable.append("<th>").append(metaData.getColumnName(i)).append("</th>");
+            htmlTable.append("<th>");
+            htmlTable.append(metaData.getColumnName(i));
+            htmlTable.append("</th>");
         }
         htmlTable.append("</tr>");
 
-        while (results.next()) {
+        // add all other rows
+        while (results.next())
+        {
             htmlTable.append("<tr>");
             for (int i = 1; i <= columnCount; i++) {
-                htmlTable.append("<td>").append(results.getString(i)).append("</td>");
+                htmlTable.append("<td>");
+                htmlTable.append(results.getString(i));
+                htmlTable.append("</td>");
             }
             htmlTable.append("</tr>");
         }
