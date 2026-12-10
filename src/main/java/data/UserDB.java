@@ -111,9 +111,9 @@ public class UserDB {
             User user = null;
             if (rs.next()) {
                 user = new User();
-                user.setFirstName(rs.getString("FirstName"));
-                user.setLastName(rs.getString("LastName"));
-                user.setEmail(rs.getString("Email"));
+                user.setFirstName(rs.getString("first_Name"));
+                user.setLastName(rs.getString("last_name"));
+                user.setEmail(rs.getString("email"));
             }
             return user;
         } catch (SQLException e) {
