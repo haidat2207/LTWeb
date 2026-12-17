@@ -54,9 +54,11 @@ public class EmailListServlet extends HttpServlet {
                         + "Kelly Slivkoff\n"
                         + "Mike Murach & Associates";
                 boolean isBodyHTML = false;
-                boolean useGmail = true;
+                String mode = "web";   // "local" = test, "gmail" = SMTP, "web" = Apps Script (dùng trên Render)
                 try {
-                    if (useGmail) {
+                    if (mode.equals("web")) {
+                        MailUtilWeb.sendMail(to, from, subject, body, isBodyHTML);
+                    } else if (mode.equals("gmail")) {
                         MailUtilGmail.sendMail(to, from, subject, body, isBodyHTML);
                     } else {
                         MailUtilLocal.sendMail(to, from, subject, body, isBodyHTML);
